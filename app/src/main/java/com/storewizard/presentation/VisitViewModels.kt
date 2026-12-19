@@ -1,8 +1,8 @@
 package com.storewizard.presentation
 
-import android.app.Application
 import androidx.lifecycle.*
-import com.storewizard.StoreWizardApp
+import com.storewizard.sync.SyncScheduler
+import javax.inject.Inject
 import com.storewizard.domain.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.*
@@ -17,13 +17,15 @@ sealed interface VisitsState {
 }
 
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-class VisitsViewModel(application: Application) : AndroidViewModel(application) {
-    private val app = application as StoreWizardApp
+class VisitsViewModel @Inject constructor(
+    private val repository: VisitRepository,
+    private val scheduler: SyncScheduler
+) : ViewModel() {
     private val refresh = MutableStateFlow(0)
     val state = refresh.flatMapLatest {
         val zone = ZoneId.systemDefault()
         val today = LocalDate.now(zone)
-        app.repository.observeBetween(today.atStartOfDay(zone).toInstant().toEpochMilli(),
+        repository.observeBetween(today.atStartOfDay(zone).toInstant().toEpochMilli(),
             today.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli())
             .map<List<Visit>, VisitsState> { VisitsState.Ready(it) }
             .onStart { emit(VisitsState.Loading) }
@@ -32,28 +34,36 @@ class VisitsViewModel(application: Application) : AndroidViewModel(application) 
 
     fun reload() { refresh.value++ }
     fun retry(id: String) = viewModelScope.launch {
-        app.repository.updateStatus(id, SyncStatus.PENDING)
-        app.scheduler.enqueue(id, manual = true)
+        if (repository.requestRetry(id)) scheduler.enqueue(id, manual = true)
     }
 }
 
-class LogVisitViewModel(application: Application) : AndroidViewModel(application) {
-    private val app = application as StoreWizardApp
-    private val _saving = MutableStateFlow(false)
-    val saving = _saving.asStateFlow()
-    suspend fun save(name: String, outcome: VisitOutcome, note: String): Boolean {
-        if (name.isBlank() || _saving.value) return false
-        _saving.value = true
-        return try {
-            val id = app.repository.save(name, outcome, note)
-            app.scheduler.enqueue(id)
-            true
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            false
-        } finally {
-            _saving.value = false
+enum class SaveState { IDLE, SAVING, SAVED, ERROR }
+
+class LogVisitViewModel @Inject constructor(
+    private val repository: VisitRepository,
+    private val scheduler: SyncScheduler
+) : ViewModel() {
+    private val _state = MutableStateFlow(SaveState.IDLE)
+    val state = _state.asStateFlow()
+
+    fun save(name: String, outcome: VisitOutcome, note: String) {
+        if (name.isBlank() || state.value == SaveState.SAVING || state.value == SaveState.SAVED) return
+        _state.value = SaveState.SAVING
+        viewModelScope.launch {
+            try {
+                val id = repository.save(name, outcome, note)
+                scheduler.enqueue(id)
+                _state.value = SaveState.SAVED
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _state.value = SaveState.ERROR
+            }
         }
+    }
+
+    fun acknowledgeSave() {
+        _state.compareAndSet(SaveState.SAVED, SaveState.IDLE)
     }
 }

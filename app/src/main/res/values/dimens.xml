@@ -1,0 +1,16 @@
+<resources>
+    <dimen name="radius">8dp</dimen>
+    <dimen name="space">16dp</dimen>
+    <dimen name="page">20dp</dimen>
+    <dimen name="gap">4dp</dimen>
+    <dimen name="target">48dp</dimen>
+    <dimen name="rule">1dp</dimen>
+    <dimen name="indicator">3dp</dimen>
+    <dimen name="title">26sp</dimen>
+    <dimen name="shop">18sp</dimen>
+    <dimen name="body">16sp</dimen>
+    <dimen name="icon">24dp</dimen>
+    <dimen name="badge_padding">12dp</dimen>
+    <dimen name="badge_gap">6dp</dimen>
+    <dimen name="badge_inset">5dp</dimen>
+</resources>

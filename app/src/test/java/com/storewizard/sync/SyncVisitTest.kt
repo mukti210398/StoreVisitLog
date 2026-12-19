@@ -18,12 +18,13 @@ class SyncVisitTest {
         override suspend fun updateStatus(id: String, status: SyncStatus) {
             visits[id] = visits.getValue(id).copy(syncStatus = status)
         }
+        override suspend fun requestRetry(id: String): Boolean = error("unused")
         override suspend fun pendingIds() = visits.filterValues { it.syncStatus == SyncStatus.PENDING }.keys.toList()
     }
 
     @Test fun failedVisitDoesNotBlockAnotherVisit() = runBlocking {
         val repository = Repository()
-        val sync = SyncVisit(repository, object : VisitApi {
+        val sync = SyncVisit(repository, object : VisitUploader {
             override suspend fun upload(visit: Visit) = visit.id == "b"
         })
         assertEquals(SyncResult.RETRY, sync.execute("a", 0))
@@ -36,7 +37,7 @@ class SyncVisitTest {
 
     @Test fun successfulRetryMarksVisitSynced() = runBlocking {
         val repository = Repository()
-        val sync = SyncVisit(repository, object : VisitApi {
+        val sync = SyncVisit(repository, object : VisitUploader {
             override suspend fun upload(visit: Visit) = true
         })
         assertEquals(SyncResult.SUCCESS, sync.execute("a", 0))
