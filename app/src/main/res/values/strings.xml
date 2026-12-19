@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Store Wizard</string>
+    <string name="today">Today’s visits</string>
+    <string name="log_visit">Log visit</string>
+    <string name="shop_name">Shop name</string>
+    <string name="outcome">Outcome</string>
+    <string name="note">Note</string>
+    <string name="save">Save visit</string>
+    <string name="empty">No visits today yet.</string>
+    <string name="loading">Loading visits…</string>
+    <string name="load_error">Couldn’t load visits.</string>
+    <string name="retry">Retry</string>
+</resources>

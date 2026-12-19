@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.StoreWizard" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#17685B</item>
+        <item name="colorPrimaryDark">#104C42</item>
+        <item name="colorAccent">#17685B</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F7F9F7</item>
+        <item name="android:windowBackground">#F7F9F7</item>
+    </style>
+</resources>
