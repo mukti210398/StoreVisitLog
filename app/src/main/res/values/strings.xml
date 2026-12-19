@@ -10,4 +10,9 @@
     <string name="loading">Loading visits…</string>
     <string name="load_error">Couldn’t load visits.</string>
     <string name="retry">Retry</string>
+    <string name="pending">Pending</string>
+    <string name="synced">Synced</string>
+    <string name="failed">Sync failed. Retry</string>
+    <string name="name_required">Enter a shop name</string>
+    <string name="save_error">Couldn’t save the visit. Please try again.</string>
 </resources>

@@ -17,5 +17,6 @@ interface VisitRepository {
     suspend fun save(shopName: String, outcome: VisitOutcome, note: String): String
     suspend fun get(id: String): Visit?
     suspend fun updateStatus(id: String, status: SyncStatus)
+    suspend fun requestRetry(id: String): Boolean
     suspend fun pendingIds(): List<String>
 }

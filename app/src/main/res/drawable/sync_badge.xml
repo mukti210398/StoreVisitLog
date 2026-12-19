@@ -1,0 +1,7 @@
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetTop="@dimen/badge_inset" android:insetBottom="@dimen/badge_inset">
+    <shape>
+        <solid android:color="@color/white" />
+        <corners android:radius="@dimen/badge_padding" />
+    </shape>
+</inset>

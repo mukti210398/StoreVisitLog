@@ -1,0 +1,15 @@
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="blue">#155DB1</color>
+    <color name="sky">#DCEEFF</color>
+    <color name="grey">#626D79</color>
+    <color name="disabled">#E1E5EA</color>
+    <color name="ink">#000000</color>
+    <color name="divider">#E5E9EF</color>
+    <color name="synced">#008F59</color>
+    <color name="failed">#BC2735</color>
+    <color name="pending">#956700</color>
+    <color name="pending_fill">#FFF5C2</color>
+    <color name="synced_fill">#F0FFF0</color>
+    <color name="failed_fill">#FFEEEE</color>
+</resources>
