@@ -27,3 +27,10 @@ The URL in `app/build.gradle.kts` is a placeholder and intentionally does not re
 ## Next step
 
 Connect a real authenticated API that stores and deduplicates visit IDs. Add integration tests for interrupted uploads and server responses.
+**Log page**
+<img width="460" height="1018" alt="image" src="https://github.com/user-attachments/assets/ed1f6bf0-2248-46a8-9d8f-1ca8a36ec237" />
+**Empty Screen for Visit Page**
+<img width="466" height="1020" alt="image" src="https://github.com/user-attachments/assets/9c1014de-0804-4e76-a5d6-5bcd312d60c8" />
+**Visit Entry** 
+<img width="468" height="1016" alt="image" src="https://github.com/user-attachments/assets/1de8293c-69f8-4f79-a51a-1c42c2909681" />
+
